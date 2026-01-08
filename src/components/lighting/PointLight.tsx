@@ -1,6 +1,12 @@
 import { folder, useControls } from "leva";
+import { useHelper } from "@react-three/drei";
+import { PointLightHelper } from "three";
+import { useRef } from "react";
 
 export function PointLight() {
+  const light = useRef(null!);
+  useHelper(light, PointLightHelper, 1);
+
   const { intensity, color, decay, x, y, z } = useControls("Lighting", {
     Point: folder({
       intensity: {
@@ -44,6 +50,8 @@ export function PointLight() {
 
   return (
     <pointLight
+      castShadow
+      ref={light}
       position={[x, y, z]}
       decay={decay}
       intensity={intensity}

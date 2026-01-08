@@ -1,10 +1,21 @@
 import { useControls } from "leva";
 import { geometries } from "@/lib/geometry";
 import { materials } from "@/lib/material";
+import { useState, useRef } from "react";
+import { useFrame } from "@react-three/fiber";
+import { Mesh } from "three";
 import * as THREE from "three";
 
 export function Sample() {
-  const { geometry, color, material } = useControls("Object", {
+  const sampleRef = useRef<Mesh>(null!);
+  const { speed, geometry, color, material } = useControls("Object", {
+    speed: {
+      label: "Rotation speed",
+      value: 0.005,
+      min: 0.0,
+      max: 0.03,
+      step: 0.001,
+    },
     geometry: {
       label: "Geometry",
       options: geometries.reduce(
@@ -17,7 +28,7 @@ export function Sample() {
     },
     color: {
       label: "Color",
-      value: "#cccccc",
+      value: "#00bfff",
     },
     material: {
       label: "Material",
@@ -31,10 +42,22 @@ export function Sample() {
     },
   });
 
+  useFrame(() => {
+    sampleRef.current.rotation.x += speed;
+    sampleRef.current.rotation.y += speed;
+    sampleRef.current.rotation.z += speed;
+  });
+
+  const [wireframe, setWireframe] = useState(false);
+
+  const handleClick = () => {
+    setWireframe(wireframe === false ? true : false);
+  };
+
   return (
-    <mesh castShadow>
+    <mesh ref={sampleRef} castShadow onClick={handleClick} position={[0, 3, 0]}>
       <primitive object={geometry} />
-      <primitive object={material} color={color} />
+      <primitive object={material} color={color} wireframe={wireframe} />
     </mesh>
   );
 }

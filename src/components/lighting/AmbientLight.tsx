@@ -4,7 +4,7 @@ export function AmbientLight() {
   const { intensity, color } = useControls("Lighting", {
     Ambient: folder({
       intensity: {
-        value: 1,
+        value: 0.5,
         label: "Intensity",
         min: 0,
         max: 5,

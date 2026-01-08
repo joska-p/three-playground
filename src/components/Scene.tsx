@@ -7,32 +7,29 @@ import { SpotLight } from "./lighting/SpotLight";
 import { Sample } from "./sample/Sample";
 
 const cameraOptions = {
-  position: [0, 4, 15],
-  fov: 45,
+  position: [-15, 10, 20],
+  fov: 60,
 } as const;
 
 export function Scene() {
   return (
     <div className="grow">
       <Canvas camera={cameraOptions} shadows>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+          <planeGeometry args={[20, 20]} />
+          <meshStandardMaterial />
+        </mesh>
+        <axesHelper args={[10]} />
+        <GizmoHelper alignment="bottom-left" margin={[80, 80]}>
+          <GizmoViewport />
+        </GizmoHelper>
+        <gridHelper args={[20, 20, 0xff22aa, 0x55ccff]} />
+        <OrbitControls />
+        <Sample />
         <AmbientLight />
         <PointLight />
         <DirectionalLight />
         <SpotLight />
-        <Sample />
-        <mesh
-          position={[0, -5, 0]}
-          rotation={[-Math.PI / 2, 0, 0]}
-          receiveShadow
-        >
-          <planeGeometry args={[20, 20]} />
-          <meshStandardMaterial />
-        </mesh>
-        <OrbitControls />
-
-        <GizmoHelper alignment="bottom-left" margin={[80, 80]}>
-          <GizmoViewport />
-        </GizmoHelper>
       </Canvas>
     </div>
   );
